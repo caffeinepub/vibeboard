@@ -1,0 +1,249 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-vibeboard-branding-and-a-strict-noir-minimalism-ui-theme-across-the-frontend-monochrome-palette-000000-and-ffffff-with-optional-subtle-greys-only-for-borders-disabled-states-bold-sans-serif-typography-sharp-flat-components-with-no-gradients-and-a-consistent-layout-system-for-all-pages",
+      "featureTitle": "Implement VIBEBOARD branding and a strict Noir Minimalism UI theme across the frontend: monochrome palette (#000000 and #FFFFFF) with optional subtle greys only for borders/disabled states; bold sans-serif typography; sharp, flat components with no gradients; and a consistent layout system for all pages.",
+      "files": [
+        "frontend/src/components/layout/AppShell.tsx",
+        "frontend/src/components/layout/NoirCard.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-the-main-app-navigation-with-a-bottom-navigation-bar-containing-exactly-four-sections-games-the-space-profile-settings-each-tab-must-route-to-its-corresponding-screen-and-preserve-navigation-state-during-normal-usage",
+      "featureTitle": "Create the main app navigation with a bottom navigation bar containing exactly four sections: Games | The Space | Profile | Settings. Each tab must route to its corresponding screen and preserve navigation state during normal usage.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/navigation/BottomNav.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-authentication-using-internet-identity-and-gate-app-features-that-require-a-user-identity-friends-matchmaking-participation-chat-posting-creating-rooms-groups-behind-sign-in",
+      "featureTitle": "Add authentication using Internet Identity and gate app features that require a user identity (friends, matchmaking participation, chat posting, creating rooms/groups) behind sign-in.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/auth/LoginButton.tsx",
+        "frontend/src/components/profile/ProfileSetupModal.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-game-vault-screen-that-lists-the-requested-titles-as-selectable-game-entries-ludo-chess-carrom-uno-8-ball-pool-rummy-arcade-cricket-each-entry-should-have-a-monochrome-tile-card-and-a-clear-action-to-start-matchmaking-for-that-specific-game",
+      "featureTitle": "Implement the Game Vault screen that lists the requested titles as selectable game entries: Ludo, Chess, Carrom, Uno, 8-Ball Pool, Rummy, Arcade Cricket. Each entry should have a monochrome tile/card and a clear action to start matchmaking for that specific game.",
+      "files": [
+        "frontend/src/features/games/GamesScreen.tsx",
+        "frontend/src/features/games/gameCatalog.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-basic-turn-based-session-interaction-loop-for-game-sessions-to-support-gameplay-state-updates-without-real-time-transport-store-session-state-and-a-move-event-log-in-the-backend-and-provide-frontend-ui-for-players-to-submit-moves-events-and-refresh-poll-for-updates",
+      "featureTitle": "Implement a basic, turn-based session interaction loop for game sessions to support gameplay state updates without real-time transport: store session state and a move/event log in the backend, and provide frontend UI for players to submit moves/events and refresh/poll for updates.",
+      "files": [
+        "frontend/src/features/games/GamesScreen.tsx",
+        "frontend/src/features/sessions/SessionScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-global-social-hub-friends-system-users-can-search-add-follow-block-and-unfollow-users-and-view-a-friends-following-list-with-a-status-indicator-online-in-game-busy-computed-from-app-activity-e-g-recent-presence-ping-and-active-session-state",
+      "featureTitle": "Implement the Global Social Hub friends system: users can search/add (follow), block, and unfollow users; and view a friends/following list with a status indicator (Online, In-Game, Busy) computed from app activity (e.g., recent presence ping and active session state).",
+      "files": [
+        "frontend/src/features/friends/FriendsPanel.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-the-space-section-with-tiered-chat-rooms-general-rooms-dating-match-rooms-with-an-age-verification-prompt-before-allowing-participation-interest-based-rooms-and-user-created-private-groups-secret-spaces-that-are-invitation-member-based",
+      "featureTitle": "Create “The Space” section with tiered chat rooms: General rooms, Dating/Match rooms (with an age-verification prompt before allowing participation), Interest-based rooms, and user-created private groups (“Secret Spaces”) that are invitation/member-based.",
+      "files": [
+        "frontend/src/features/space/AgeVerificationDialog.tsx",
+        "frontend/src/features/space/SpaceScreen.tsx",
+        "frontend/src/features/space/roomCatalog.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-room-messaging-for-the-space-signed-in-users-can-post-text-messages-clients-can-load-message-history-with-pagination-and-the-ui-supports-quick-emoji-reactions-on-messages-a-small-predefined-set",
+      "featureTitle": "Implement room messaging for The Space: signed-in users can post text messages; clients can load message history with pagination; and the UI supports quick-emoji reactions on messages (a small predefined set).",
+      "files": [
+        "frontend/src/features/space/RoomScreen.tsx",
+        "frontend/src/features/space/SpaceScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-in-game-chat-tied-to-a-specific-game-session-players-in-a-session-can-post-text-messages-and-quick-emoji-reactions-while-the-session-is-active-chat-is-isolated-per-session-and-respects-blocking-rules",
+      "featureTitle": "Implement in-game chat tied to a specific game session: players in a session can post text messages and quick-emoji reactions while the session is active; chat is isolated per session and respects blocking rules.",
+      "files": [
+        "frontend/src/features/sessions/SessionChatPanel.tsx",
+        "frontend/src/features/sessions/SessionScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-profile-and-settings-screens-profile-should-show-the-user-s-identity-info-principal-based-basic-public-profile-fields-e-g-display-name-and-lists-friends-following-blocked-settings-should-include-sign-out-and-basic-preferences-consistent-with-the-monochrome-theme",
+      "featureTitle": "Add Profile and Settings screens: Profile should show the user’s identity info (Principal-based), basic public profile fields (e.g., display name), and lists (friends/following/blocked). Settings should include sign-out and basic preferences consistent with the monochrome theme.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/profile/ProfileScreen.tsx",
+        "frontend/src/features/settings/SettingsScreen.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-use-english-for-all-user-facing-ui-text-labels-and-prompts-including-age-verification-prompts-and-empty-states",
+      "featureTitle": "Use English for all user-facing UI text, labels, and prompts (including age-verification prompts and empty states).",
+      "files": [
+        "frontend/src/features/space/AgeVerificationDialog.tsx",
+        "frontend/src/i18n/strings.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-generate-and-add-the-vibeboard-logo-as-a-static-asset-and-integrate-it-into-the-app-shell-e-g-header-landing-area-a-minimalist-high-contrast-monochrome-icon-featuring-a-stylized-v-formed-by-two-interlocking-game-piece-motifs-with-sharp-lines-flat-design-and-no-gradients",
+      "featureTitle": "Generate and add the VIBEBOARD logo as a static asset and integrate it into the app shell (e.g., header/landing area): a minimalist, high-contrast monochrome icon featuring a stylized “V” formed by two interlocking game-piece motifs with sharp lines, flat design, and no gradients.",
+      "files": [
+        "frontend/src/components/branding/Logo.tsx",
+        "frontend/src/components/layout/AppShell.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

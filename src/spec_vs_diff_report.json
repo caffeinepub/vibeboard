@@ -1,0 +1,124 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-08T14:10:00.771Z",
+  "summary": "Diff adds a React/TanStack Router app shell with bottom navigation, Games (Game Vault) screen, Space rooms with age verification, Profile/Settings screens, and a Motoko backend actor with initial models for profiles, friendships, sessions, and chat rooms. Several requested capabilities (true matchmaking pairing, pagination, reactions toggling, secret-space membership management, blocking enforcement, and presence-based statuses) are not evidenced or appear incomplete/incorrect based on the shown changes.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Strict Noir Minimalism monochrome UI across the frontend (black/white only; grey only for borders/disabled; no gradients; consistent bold sans-serif typography).",
+      "reason": "Games/rooms catalogs use emoji icons (which are typically multicolor) and some UI elements use 'hover:bg-muted' and 'text-muted-foreground' without evidence these resolve strictly to allowed greys; this may violate the strict monochrome constraint.",
+      "evidence": [
+        "frontend/src/features/games/gameCatalog.ts",
+        "frontend/src/features/space/roomCatalog.ts",
+        "frontend/src/components/navigation/BottomNav.tsx"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Backend matchmaking queue that matches two waiting users globally per game and creates a session record retrievable by both players; users can list active/recent sessions.",
+      "reason": "Frontend matchmaking flow appears to create a session after a timeout using only the current user as participant, rather than retrieving/creating a 2-player match from a global queue; no sessions listing UI/API is evidenced in the shown diff.",
+      "evidence": [
+        "frontend/src/features/games/GamesScreen.tsx"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "Friends system with search/add (follow), block and unblock, unfollow, and a status indicator (Online/In-Game/Busy) computed from presence and session activity; blocking must prevent messages from blocked users (from blocker's perspective).",
+      "reason": "Friends UI shows a hard-coded 'Online' label and does not evidence computed statuses; unblock/unblock list handling is not shown; no enforcement of blocking in room/session messaging is evidenced.",
+      "evidence": [
+        "frontend/src/features/friends/FriendsPanel.tsx",
+        "frontend/src/features/space/RoomScreen.tsx",
+        "frontend/src/features/sessions/SessionChatPanel.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "Secret Spaces must be invitation/member-based with member management (invite/remove) and only members can view/post.",
+      "reason": "SpaceScreen allows creating a secret room, but there is no evidence of invitation/member management UI or access control ensuring only members can view/post.",
+      "evidence": [
+        "frontend/src/features/space/SpaceScreen.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "requirement": "Room messaging must support pagination and quick-emoji reactions with add/remove from a predefined set.",
+      "reason": "RoomScreen loads messages with fixed parameters (0, 50) but no UI for older/newer pagination is shown; reactions are only displayed if present, with no UI to add/remove reactions or predefined emoji set evidenced.",
+      "evidence": [
+        "frontend/src/features/space/RoomScreen.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "requirement": "In-game session chat must support text messages and quick-emoji reactions; chat must respect blocking rules.",
+      "reason": "SessionChatPanel supports only sending/reading text; no reaction UI/add-remove is shown and no blocking enforcement is evidenced.",
+      "evidence": [
+        "frontend/src/features/sessions/SessionChatPanel.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "requirement": "Add the generated monochrome VIBEBOARD logo asset under frontend/public/assets/generated and integrate it into the app shell.",
+      "reason": "Logo component references the expected path, but the diff summary does not evidence the actual image file being added (it may be in omitted files, but it is not visible in the provided diff).",
+      "evidence": [
+        "frontend/src/components/branding/Logo.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Footer promoting and linking to caffeine.ai.",
+      "reason": "BuildRequest does not request any external promotional footer/link; this is additional UI content beyond requirements.",
+      "evidence": [
+        "frontend/src/components/layout/AppShell.tsx"
+      ]
+    },
+    {
+      "description": "ThemeProvider usage with next-themes (system/dark theme switching).",
+      "reason": "BuildRequest requires a strict monochrome theme but does not request theme switching via next-themes; this is extra functionality not explicitly requested.",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/auth/LoginButton.tsx",
+    "frontend/src/components/branding/Logo.tsx",
+    "frontend/src/components/layout/AppShell.tsx",
+    "frontend/src/components/layout/NoirCard.tsx",
+    "frontend/src/components/navigation/BottomNav.tsx",
+    "frontend/src/components/profile/ProfileSetupModal.tsx",
+    "frontend/src/features/friends/FriendsPanel.tsx",
+    "frontend/src/features/games/GamesScreen.tsx",
+    "frontend/src/features/games/gameCatalog.ts",
+    "frontend/src/features/profile/ProfileScreen.tsx",
+    "frontend/src/features/sessions/SessionChatPanel.tsx",
+    "frontend/src/features/sessions/SessionScreen.tsx",
+    "frontend/src/features/settings/SettingsScreen.tsx",
+    "frontend/src/features/settings/useReducedMotion.ts",
+    "frontend/src/features/space/AgeVerificationDialog.tsx",
+    "frontend/src/features/space/RoomScreen.tsx",
+    "frontend/src/features/space/SpaceScreen.tsx",
+    "frontend/src/features/space/roomCatalog.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/i18n/strings.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

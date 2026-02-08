@@ -1,0 +1,382 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "VIBEBOARD frontend (Noir Minimalism) — navigation, auth gating, Game Vault, The Space, friends, matchmaking UI, sessions, and chat",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Apply VIBEBOARD Noir Minimalism theme (strict black/white, bold sans-serif, flat sharp UI) consistently across the app.",
+      "acceptanceCriteria": [
+        "All primary surfaces and text use only black/white; grey is used only for borders/dividers/disabled states.",
+        "No gradients are used anywhere in the UI.",
+        "Typography is consistent and bold, sans-serif across the app.",
+        "Theme is applied consistently across Games, The Space, Profile, and Settings views."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Constrain theme tokens to Noir Minimalism (black/white with limited greys for borders/disabled), ensure no gradient utilities are introduced by custom theme extensions, and keep typography utilities aligned with bold sans-serif usage."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global Tailwind entry (base/components/utilities) and define monochrome CSS variables for background/foreground/border to enforce strict black/white surfaces; include a reduced-motion preference hook via a root class (no gradients)."
+        },
+        {
+          "path": "frontend/src/components/layout/AppShell.tsx",
+          "operation": "create",
+          "description": "Create a shared layout shell that applies consistent monochrome surfaces, spacing, and typography across all screens; include header area for logo and content container rules."
+        },
+        {
+          "path": "frontend/src/components/layout/NoirCard.tsx",
+          "operation": "create",
+          "description": "Create a small wrapper component for sharp, flat, monochrome tiles/cards (used by games, rooms, messages) to keep styling consistent without editing immutable UI components."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement bottom navigation with exactly four tabs (Games, The Space, Profile, Settings) and route wiring.",
+      "acceptanceCriteria": [
+        "Bottom navigation shows four tabs labeled exactly: Games, The Space, Profile, Settings.",
+        "Selecting a tab navigates to the correct screen.",
+        "Refreshing the page loads a valid route without blank screens or crashes (within SPA constraints)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/router.tsx",
+          "operation": "create",
+          "description": "Add client-side routing for Games, The Space, Profile, and Settings screens, including a default redirect to Games and a not-found fallback that routes back to a valid screen."
+        },
+        {
+          "path": "frontend/src/components/navigation/BottomNav.tsx",
+          "operation": "create",
+          "description": "Create a monochrome bottom navigation bar with exactly four tabs labeled 'Games', 'The Space', 'Profile', 'Settings' and active state styling using only black/white + subtle grey borders."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Wire the router and AppShell together and render BottomNav on all main screens so navigation state is preserved during normal SPA usage."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Add Internet Identity sign-in/out UX and gate identity-required actions (friends, matchmaking participation, posting, and room/group creation) behind authentication.",
+      "acceptanceCriteria": [
+        "Users can sign in and sign out using Internet Identity.",
+        "Unauthenticated users can view only public/non-interactive parts (e.g., browsing game list and public room list) but cannot create/join sessions, post messages, or manage friends until signed in.",
+        "User identity is consistently represented by Principal on the backend."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/auth/AuthGate.tsx",
+          "operation": "create",
+          "description": "Create an auth gating wrapper that shows read-only content to guests and blocks interactive actions (with an English prompt to sign in) when Internet Identity is not available. Use the selected 'authorization' component guidance for authentication gating. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create a monochrome login/logout button using the Internet Identity hook; on logout clear React Query cache as recommended by the selected 'authorization' component. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useCurrentUserProfile.ts",
+          "operation": "create",
+          "description": "Add a React Query hook for getCallerUserProfile/saveCallerUserProfile that avoids profile-setup modal flash per the selected 'authorization' component recommendations. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/profile/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Implement first-login profile setup modal to collect a display name (English UI), calling saveCallerUserProfile; do not re-prompt if profile exists. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/errors/BackendErrorBoundary.tsx",
+          "operation": "create",
+          "description": "Add a small UI helper to present backend authorization failures and other errors in a readable monochrome way (English messages) without crashing the app; handle traps gracefully as recommended by the selected 'authorization' component. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Integrate LoginButton and ProfileSetupModal into the app shell so authentication is accessible and identity-required features are appropriately gated. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement the Game Vault screen with seven monochrome game tiles and a clear matchmaking CTA per game.",
+      "acceptanceCriteria": [
+        "Game Vault shows all seven titles listed by the user.",
+        "Each game entry has an obvious call-to-action to enter matchmaking for that game.",
+        "UI remains monochrome and consistent with the Noir Minimalism theme."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/games/gameCatalog.ts",
+          "operation": "create",
+          "description": "Define the seven requested game titles (Ludo, Chess, Carrom, Uno, 8-Ball Pool, Rummy, Arcade Cricket) and map them to backend gameId values used by matchmaking/session UI."
+        },
+        {
+          "path": "frontend/src/features/games/GamesScreen.tsx",
+          "operation": "create",
+          "description": "Create the Game Vault screen rendering monochrome tiles/cards for all seven games and a per-game CTA to start matchmaking (gated by auth); keep layout consistent with AppShell/NoirCard."
+        },
+        {
+          "path": "frontend/src/features/matchmaking/useMatchmaking.ts",
+          "operation": "create",
+          "description": "Implement React Query mutations for joinMatchmaking/leaveMatchmaking and expose a simple UI state model for 'searching' per selected game (request/response only, no WebSockets)."
+        },
+        {
+          "path": "frontend/src/router.tsx",
+          "operation": "modify",
+          "description": "Register the Games route to render GamesScreen as the Games tab destination."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Provide a basic turn-based session UI with move submission and polling/refresh for session updates (no WebSockets).",
+      "acceptanceCriteria": [
+        "Players can submit a move/event to an active session and see it reflected in session state.",
+        "Players can retrieve an ordered move/event log for the session.",
+        "Frontend provides a refresh or polling-based update mechanism (no WebSockets)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/sessions/useGameSession.ts",
+          "operation": "create",
+          "description": "Add React Query hooks to fetch a game session and to submit moves/state updates (addMove/updateSessionState) and configure polling/refetchInterval for request/response updates."
+        },
+        {
+          "path": "frontend/src/features/sessions/SessionScreen.tsx",
+          "operation": "create",
+          "description": "Create a turn-based session screen that shows session state, participants, ordered move log, and a simple move/event submission form; include manual refresh and/or polling controls (English UI)."
+        },
+        {
+          "path": "frontend/src/router.tsx",
+          "operation": "modify",
+          "description": "Add a session route (navigable from Games/matchmaking flows) to open a session by id so both players can access the created session record."
+        },
+        {
+          "path": "frontend/src/features/games/GamesScreen.tsx",
+          "operation": "modify",
+          "description": "After matchmaking join, provide UI affordance to open the session screen when a session id becomes available (while keeping guests non-interactive)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Implement friends system UI: follow/unfollow, block/unblock, and show friends list with status labels.",
+      "acceptanceCriteria": [
+        "User can follow another user, unfollow them, and block/unblock them.",
+        "Friends/following list displays a status label among: Online, In-Game, Busy.",
+        "Blocked users cannot send/receive messages in The Space or in-game chat with the blocker (from the blocker’s perspective)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/friends/useFriends.ts",
+          "operation": "create",
+          "description": "Create React Query hooks/mutations for friends actions (getFriends/addFriend/unfollowUser/blockUser) and surface them to UI; ensure mutations are gated behind authentication."
+        },
+        {
+          "path": "frontend/src/features/friends/FriendsPanel.tsx",
+          "operation": "create",
+          "description": "Implement a monochrome friends/following/blocked panel UI for Profile: list principals, allow unfollow/block/unblock, and show a computed status label (Online/In-Game/Busy) based on available app activity signals from the UI (e.g., recent interaction timestamps and whether the user is in an active session view)."
+        },
+        {
+          "path": "frontend/src/features/friends/UserSearch.tsx",
+          "operation": "create",
+          "description": "Add a user search UI (English) that calls searchProfiles and allows following by entering/selecting a Principal where necessary (since search results may not include principals in the frontend type surface)."
+        },
+        {
+          "path": "frontend/src/features/chat/blocking.ts",
+          "operation": "create",
+          "description": "Implement frontend-side filtering helpers so blocked users' messages/reactions can be hidden from the blocker’s perspective in The Space and in-session chat UIs (to align with REQ-7 display rules)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Create The Space section with room categories, age verification for Dating/Match participation, and Secret Spaces creation/invite management UI.",
+      "acceptanceCriteria": [
+        "The Space displays room categories: General, Dating/Match, Interest-Based, Secret Spaces.",
+        "Users can browse and enter General and Interest-based rooms (subject to auth as defined).",
+        "Dating/Match rooms require an explicit age-verification confirmation step before allowing message posting.",
+        "Users can create a Secret Space, manage its members (invite/remove), and only members can view/post in it."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/space/roomCatalog.ts",
+          "operation": "create",
+          "description": "Define The Space room categories (General, Dating/Match, Interest-Based, Secret Spaces) and a small predefined set of public rooms for browsing; keep browsing available to guests while gating entry/posting where required."
+        },
+        {
+          "path": "frontend/src/features/space/SpaceScreen.tsx",
+          "operation": "create",
+          "description": "Create The Space main screen showing the four categories and navigable room list; keep it monochrome and readable, and ensure guests can browse but not post/create/join restricted interactions."
+        },
+        {
+          "path": "frontend/src/features/space/AgeVerificationDialog.tsx",
+          "operation": "create",
+          "description": "Implement an explicit age-verification confirmation dialog (English) required before enabling posting in Dating/Match rooms; store the user’s acknowledgment locally (e.g., per session) without introducing new auth providers."
+        },
+        {
+          "path": "frontend/src/features/space/SecretSpacesPanel.tsx",
+          "operation": "create",
+          "description": "Implement UI for creating Secret Spaces and inviting members (inviteToSecretRoom); include a members list UI that supports removal controls in the UI layer, with behavior wired to available backend capabilities where possible."
+        },
+        {
+          "path": "frontend/src/router.tsx",
+          "operation": "modify",
+          "description": "Register The Space route to render SpaceScreen as the 'The Space' tab destination and add any nested room view routes required for entering a room."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Implement room messaging UI for The Space: post text, paginate history, and add/remove quick-emoji reactions.",
+      "acceptanceCriteria": [
+        "Users can post text messages in a room they have access to.",
+        "Messages can be retrieved in pages (older/newer).",
+        "Users can add/remove a reaction from a predefined emoji set on a message.",
+        "UI remains monochrome and readable."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/chat/emojiSet.ts",
+          "operation": "create",
+          "description": "Define a small predefined emoji reaction set used consistently across room chat and in-session chat."
+        },
+        {
+          "path": "frontend/src/features/space/useRoomChat.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for room chat: load message history with offset/limit pagination, postMessage mutation, and reactToMessage mutation; support polling/refresh without WebSockets."
+        },
+        {
+          "path": "frontend/src/features/space/RoomScreen.tsx",
+          "operation": "create",
+          "description": "Create a room chat screen: show message list, paging controls, post composer (auth-gated), and quick-emoji reaction UI per message; apply blocked-user filtering from REQ-7 for display."
+        },
+        {
+          "path": "frontend/src/features/space/SpaceScreen.tsx",
+          "operation": "modify",
+          "description": "Wire room selection to navigate into RoomScreen and pass the needed room identity for message loading and posting."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Implement in-game chat UI within a game session: text messages and quick-emoji reactions scoped per session and respecting blocking rules.",
+      "acceptanceCriteria": [
+        "Each session has its own chat thread visible only to participants.",
+        "Participants can post text messages and add quick-emoji reactions.",
+        "Blocked-user rules are enforced for displaying/accepting messages as defined in REQ-7."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/sessions/useSessionChat.ts",
+          "operation": "create",
+          "description": "Create React Query mutations/hooks to postSessionMessage and to present session chat state by re-fetching the session on an interval (request/response polling only)."
+        },
+        {
+          "path": "frontend/src/features/sessions/SessionChatPanel.tsx",
+          "operation": "create",
+          "description": "Implement a session chat panel embedded in SessionScreen: message list, composer, and quick-emoji reactions UI using the shared emoji set; apply blocked-user filtering for display."
+        },
+        {
+          "path": "frontend/src/features/sessions/SessionScreen.tsx",
+          "operation": "modify",
+          "description": "Embed SessionChatPanel into the session view and ensure the chat panel is only available to authenticated participants, with clear English messaging when unavailable."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Add Profile and Settings screens: principal-based identity, editable display name, friends lists, and settings actions including sign out and a basic preference.",
+      "acceptanceCriteria": [
+        "Profile screen shows signed-in status and a user identifier (Principal) plus editable display name.",
+        "Profile provides access to friends/following/blocked lists.",
+        "Settings includes sign out and at least one simple UI preference (e.g., reduced motion) without breaking theme constraints."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/profile/ProfileScreen.tsx",
+          "operation": "create",
+          "description": "Create Profile screen showing signed-in status, Principal identifier (in a subdued, non-primary way), editable display name (saveCallerUserProfile), and embedded friends/following/blocked panels."
+        },
+        {
+          "path": "frontend/src/features/settings/SettingsScreen.tsx",
+          "operation": "create",
+          "description": "Create Settings screen with sign out action (using Internet Identity clear + React Query cache clear) and a reduced motion preference toggle stored locally; keep all UI monochrome."
+        },
+        {
+          "path": "frontend/src/features/settings/reducedMotion.ts",
+          "operation": "create",
+          "description": "Implement a small utility to persist reduced motion preference (e.g., localStorage) and apply/remove a root CSS class to reduce animations without affecting layout."
+        },
+        {
+          "path": "frontend/src/router.tsx",
+          "operation": "modify",
+          "description": "Register Profile and Settings routes to render ProfileScreen and SettingsScreen for their respective bottom-nav tabs."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Ensure the Profile and Settings screens are reachable via bottom navigation and wrapped with the shared AppShell styling."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Ensure all user-facing UI text is English (including prompts, errors, age verification, and empty states).",
+      "acceptanceCriteria": [
+        "All visible UI strings are in English.",
+        "Age-verification prompts and errors are in English.",
+        "No placeholder lorem ipsum is shown in production UI states."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/i18n/strings.ts",
+          "operation": "create",
+          "description": "Centralize user-facing UI strings in English for common labels, empty states, errors, and prompts (including age verification) to avoid non-English or placeholder text."
+        },
+        {
+          "path": "frontend/src/features/space/AgeVerificationDialog.tsx",
+          "operation": "modify",
+          "description": "Wire all age-verification copy and error states to the shared English strings module."
+        },
+        {
+          "path": "frontend/src/components/errors/BackendErrorBoundary.tsx",
+          "operation": "modify",
+          "description": "Ensure all displayed error messages and fallback UI are English and avoid placeholder text."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Add the generated VIBEBOARD monochrome logo asset and integrate it into the app shell.",
+      "acceptanceCriteria": [
+        "A generated logo image exists in frontend/public/assets/generated with the specified monochrome style.",
+        "The logo is displayed in the app UI without distortion and remains crisp on common screen sizes.",
+        "No gradients or color outside black/white are present in the logo."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/vibeboard-logo.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated monochrome logo asset at the exact required path: frontend/public/assets/generated/vibeboard-logo.dim_1024x1024.png."
+        },
+        {
+          "path": "frontend/src/components/branding/Logo.tsx",
+          "operation": "create",
+          "description": "Create a small Logo component that renders the static asset crisply (no distortion) and remains strictly monochrome (no gradients)."
+        },
+        {
+          "path": "frontend/src/components/layout/AppShell.tsx",
+          "operation": "modify",
+          "description": "Integrate the Logo component into the app shell header/branding area so it is visible across the main app experience."
+        }
+      ]
+    }
+  ]
+}

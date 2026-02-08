@@ -1,0 +1,297 @@
+{
+  "kind": "build_request",
+  "title": "VIBEBOARD: Noir-minimal social gaming hub with Game Vault, The Space rooms, friends, and matchmaking (Internet Computer)",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement VIBEBOARD branding and a strict Noir Minimalism UI theme across the frontend: monochrome palette (#000000 and #FFFFFF) with optional subtle greys only for borders/disabled states; bold sans-serif typography; sharp, flat components with no gradients; and a consistent layout system for all pages.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "UI/UX Theme: \"Noir Minimalism\"",
+          "Color Palette: Strictly #000000 (Black) and #FFFFFF (White). Use shades of grey only for subtle borders or disabled buttons.",
+          "Typography: Bold, sans-serif fonts (like Inter or Montserrat) for a modern, premium feel."
+        ]
+      },
+      "acceptanceCriteria": [
+        "All primary surfaces and text use only black/white; grey is used only for borders/dividers/disabled states.",
+        "No gradients are used anywhere in the UI.",
+        "Typography is consistent and bold, sans-serif across the app.",
+        "Theme is applied consistently across Games, The Space, Profile, and Settings views."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create the main app navigation with a bottom navigation bar containing exactly four sections: Games | The Space | Profile | Settings. Each tab must route to its corresponding screen and preserve navigation state during normal usage.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Navigation: A sleek bottom navigation bar: Games | The Space | Profile | Settings."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Bottom navigation shows four tabs labeled exactly: Games, The Space, Profile, Settings.",
+        "Selecting a tab navigates to the correct screen.",
+        "Refreshing the page loads a valid route without blank screens or crashes (within SPA constraints)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add authentication using Internet Identity and gate app features that require a user identity (friends, matchmaking participation, chat posting, creating rooms/groups) behind sign-in.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Authentication Google, Apple ID, and Phone Number (OTP)."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can sign in and sign out using Internet Identity.",
+        "Unauthenticated users can view only public/non-interactive parts (e.g., browsing game list and public room list) but cannot create/join sessions, post messages, or manage friends until signed in.",
+        "User identity is consistently represented by Principal on the backend."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement the Game Vault screen that lists the requested titles as selectable game entries: Ludo, Chess, Carrom, Uno, 8-Ball Pool, Rummy, Arcade Cricket. Each entry should have a monochrome tile/card and a clear action to start matchmaking for that specific game.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Core Feature 1: The Game Vault",
+          "Board & Table Games: Ludo, Chess, Carrom, Uno, 8-Ball Pool.",
+          "Cards: Rummy.",
+          "Casual Sports: Arcade Cricket."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Game Vault shows all seven titles listed by the user.",
+        "Each game entry has an obvious call-to-action to enter matchmaking for that game.",
+        "UI remains monochrome and consistent with the Noir Minimalism theme."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement backend data models and APIs for multiplayer matchmaking and game sessions per game title: allow a signed-in user to enter a matchmaking queue for a selected game, match with another waiting user globally, and create a session record that both players can open.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Develop a multiplayer game engine supporting the following titles with real-time matchmaking: ...",
+          "Global Matchmaking: Users can play with friends or be matched with players worldwide."
+        ]
+      },
+      "acceptanceCriteria": [
+        "A signed-in user can enter matchmaking for a selected game.",
+        "When at least two users queue for the same game, a session is created and both users can retrieve it.",
+        "Users can list their active/recent sessions.",
+        "Matchmaking and sessions work without external databases or services."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Implement a basic, turn-based session interaction loop for game sessions to support gameplay state updates without real-time transport: store session state and a move/event log in the backend, and provide frontend UI for players to submit moves/events and refresh/poll for updates.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Use WebSockets ... for low-latency gameplay.",
+          "Real-time ... for instant messaging and game moves."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Players can submit a move/event to an active session and see it reflected in session state.",
+        "Players can retrieve an ordered move/event log for the session.",
+        "Frontend provides a refresh or polling-based update mechanism (no WebSockets)."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Implement the Global Social Hub friends system: users can search/add (follow), block, and unfollow users; and view a friends/following list with a status indicator (Online, In-Game, Busy) computed from app activity (e.g., recent presence ping and active session state).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Friends List: Add, block, and follow systems with status indicators (Online, In-Game, Busy)."
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can follow another user, unfollow them, and block/unblock them.",
+        "Friends/following list displays a status label among: Online, In-Game, Busy.",
+        "Blocked users cannot send/receive messages in The Space or in-game chat with the blocker (from the blocker’s perspective)."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Create “The Space” section with tiered chat rooms: General rooms, Dating/Match rooms (with an age-verification prompt before allowing participation), Interest-based rooms, and user-created private groups (“Secret Spaces”) that are invitation/member-based.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Core Feature 3: The \"Space\" (Chat Rooms)",
+          "General Rooms: For casual talk and global hanging out.",
+          "Dating/Match Rooms: For users looking to connect on a deeper level (includes age-verification prompts).",
+          "Interest-Based Rooms: Strategy talk, sports discussions, and \"Pro-Gamer\" lounges.",
+          "Private Groups: Users can create their own \"Secret Spaces\" for specific friends."
+        ]
+      },
+      "acceptanceCriteria": [
+        "The Space displays room categories: General, Dating/Match, Interest-Based, Secret Spaces.",
+        "Users can browse and enter General and Interest-based rooms (subject to auth as defined).",
+        "Dating/Match rooms require an explicit age-verification confirmation step before allowing message posting.",
+        "Users can create a Secret Space, manage its members (invite/remove), and only members can view/post in it."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Implement room messaging for The Space: signed-in users can post text messages; clients can load message history with pagination; and the UI supports quick-emoji reactions on messages (a small predefined set).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "In-Game Chat: Text and quick-emoji reactions during active matches.",
+          "Create a dedicated social section called \"The Space\" ..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can post text messages in a room they have access to.",
+        "Messages can be retrieved in pages (older/newer).",
+        "Users can add/remove a reaction from a predefined emoji set on a message.",
+        "UI remains monochrome and readable."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Implement in-game chat tied to a specific game session: players in a session can post text messages and quick-emoji reactions while the session is active; chat is isolated per session and respects blocking rules.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "In-Game Chat: Text and quick-emoji reactions during active matches."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each session has its own chat thread visible only to participants.",
+        "Participants can post text messages and add quick-emoji reactions.",
+        "Blocked-user rules are enforced for displaying/accepting messages as defined in REQ-7."
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Add Profile and Settings screens: Profile should show the user’s identity info (Principal-based), basic public profile fields (e.g., display name), and lists (friends/following/blocked). Settings should include sign-out and basic preferences consistent with the monochrome theme.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Navigation: ... Profile | Settings."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Profile screen shows signed-in status and a user identifier (Principal) plus editable display name.",
+        "Profile provides access to friends/following/blocked lists.",
+        "Settings includes sign out and at least one simple UI preference (e.g., reduced motion) without breaking theme constraints."
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Use English for all user-facing UI text, labels, and prompts (including age-verification prompts and empty states).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Use English for any user-facing text in the build request."
+        ]
+      },
+      "acceptanceCriteria": [
+        "All visible UI strings are in English.",
+        "Age-verification prompts and errors are in English.",
+        "No placeholder lorem ipsum is shown in production UI states."
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Generate and add the VIBEBOARD logo as a static asset and integrate it into the app shell (e.g., header/landing area): a minimalist, high-contrast monochrome icon featuring a stylized “V” formed by two interlocking game-piece motifs with sharp lines, flat design, and no gradients.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Logo Concept Visual: A minimalist, high-contrast monochrome icon. It features a stylized \"V\" formed by two interlocking game pieces (like a chess knight’s head and a pool cue).",
+          "Style: Sharp lines, flat design, no gradients. A black background with a stark white icon or vice versa."
+        ]
+      },
+      "acceptanceCriteria": [
+        "A generated logo image exists in frontend/public/assets/generated with the specified monochrome style.",
+        "The logo is displayed in the app UI without distortion and remains crisp on common screen sizes.",
+        "No gradients or color outside black/white are present in the logo."
+      ]
+    }
+  ],
+  "constraints": [
+    "Frontend must be built with React + TypeScript + Tailwind + React Query (no Flutter/React Native).",
+    "Backend must be a single Motoko actor on the Internet Computer (no Node.js, MongoDB, Firebase, AWS AppSync).",
+    "Do not use WebSockets/Socket.io; implement updates via request/response (e.g., polling/refresh) within platform capabilities.",
+    "Only Internet Identity authentication is supported; do not implement Google, Apple ID, or phone OTP auth.",
+    "Do not edit files under frontend/src/components/ui or other immutablePaths listed in SYSTEM_CONTEXT; compose them instead.",
+    "Maintain strict monochrome UI (#000000/#FFFFFF) with grey only for subtle borders/disabled states; no gradients.",
+    "No third-party external databases or hosted services."
+  ],
+  "nonGoals": [
+    "Native Android/iOS packaging, app store deployment, and device-only features like haptics/vibrations.",
+    "Unity-as-a-Library game engine integration.",
+    "True real-time multiplayer transport (WebSockets) and real-time chat delivery guarantees.",
+    "Implementing full, production-grade versions of all listed games with complex rules/3D physics; focus on session/matchmaking scaffolding and a basic turn-based interaction model.",
+    "Third-party authentication providers (Google/Apple/OTP)."
+  ],
+  "imageRequirements": {
+    "required": [
+      "VIBEBOARD monochrome logo icon, stylized “V” made from two interlocking game-piece motifs, sharp flat lines, no gradients, black/white only (vibeboard-logo.dim_1024x1024.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [
+      "Build VIBEBOARD as a monochrome social gaming hub on the Internet Computer with Game Vault, matchmaking, The Space chat rooms, friends, and in-session chat."
+    ],
+    "goalsToRemove": [],
+    "preferencesToAdd": [
+      "Strict black & white (Noir Minimalism) visual style; sharp flat design; English UI text."
+    ],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {
+      "appName": "VIBEBOARD",
+      "tagline": "Play. Connect. Exist."
+    },
+    "fieldsToDelete": []
+  }
+}
